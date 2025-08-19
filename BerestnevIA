@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ООО «ТЭП» — ТопЭкспертПроект</title>
+  <meta name="description" content="Негосударственная экспертиза, проектирование, СТУ, расчёт пожарных рисков. Краснодар и вся Россия." />
+  <style>
+    :root{
+      --brand:#0a3d91; --brand-2:#062b64; --text:#1e293b; --muted:#475569; --bg:#f8fafc; --card:#ffffff; --ok:#16a34a; --warn:#ca8a04; --danger:#dc2626;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family:Inter,system-ui,Arial,Segoe UI,Roboto,sans-serif; color:var(--text); background:#fff}
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+    header.hero{background:linear-gradient(180deg, var(--brand) 0%, var(--brand-2) 100%); color:#fff; padding:56px 20px}
+    .wrap{max-width:1100px; margin:0 auto}
+    .hero h1{margin:0 0 10px; font-size:32px; letter-spacing:.3px}
+    .hero p{margin:6px 0 0; color:#e2e8f0}
+    nav.top{position:sticky; top:0; z-index:50; background:var(--brand-2); display:flex; gap:6px; justify-content:center; flex-wrap:wrap; padding:10px 6px}
+    nav.top a{color:#fff; padding:10px 14px; border-radius:10px}
+    nav.top a:hover{background:rgba(255,255,255,.1)}
+
+    section{padding:40px 20px;}
+    section .wrap{display:block}
+    h2{color:var(--brand); margin:0 0 18px; font-size:26px}
+
+    .grid{display:grid; gap:18px}
+    .cols-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .cols-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+
+    .card{background:var(--card); border:1px solid #e2e8f0; border-radius:16px; padding:18px; box-shadow:0 6px 20px rgba(2,6,23,.05)}
+    .badge{display:inline-flex; gap:8px; align-items:center; font-weight:600; color:#0f172a; background:#e2e8f0; border-radius:999px; padding:6px 10px}
+
+    .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:18px 0}
+    .stat{background:var(--bg); border:1px solid #e2e8f0; border-radius:14px; padding:14px}
+    .stat b{font-size:22px; color:var(--brand)}
+
+    details.accordion{border:1px solid #e2e8f0; border-radius:14px; background:var(--card); padding:14px; transition:.25s;}
+    details.accordion:not([open]) summary{list-style:none}
+    details.accordion summary{display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:600; color:var(--brand)}
+    details.accordion[open]{box-shadow:0 10px 24px rgba(2,6,23,.06)}
+    details .body{margin-top:12px; color:var(--muted)}
+
+    .projects{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
+    .project{border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 6px 16px rgba(2,6,23,.05)}
+    .project img{width:100%; display:block; aspect-ratio:16/10; object-fit:cover}
+    .project .cap{padding:10px 12px}
+
+    .services .price{font-weight:700; color:var(--ok)}
+    .cta{display:inline-flex; align-items:center; gap:8px; background:var(--brand); color:#fff; border:0; padding:10px 14px; border-radius:10px; cursor:pointer}
+    .cta:hover{background:var(--brand-2)}
+
+    form.contact{display:grid; gap:10px}
+    input, textarea{border:1px solid #e2e8f0; border-radius:12px; padding:12px; font-size:16px}
+    textarea{min-height:120px}
+
+    .muted{color:var(--muted)}
+    .kpi{display:flex; flex-wrap:wrap; gap:10px; margin:12px 0}
+    .kpi .pill{background:#eef2ff; color:#3730a3; padding:8px 10px; border-radius:999px; font-weight:600}
+
+    footer{background:var(--brand-2); color:#e5e7eb; padding:28px 20px; margin-top:24px}
+    footer a{color:#fff; text-decoration:underline}
+
+    [data-animate]{opacity:0; transform:translateY(12px); transition:all .7s ease}
+    .visible{opacity:1; transform:none}
+
+    .ico{width:18px; height:18px; display:inline-block; vertical-align:-3px}
+
+    .kv{display:grid; grid-template-columns:1fr 2fr; gap:8px 14px}
+    .kv div{padding:8px 0; border-bottom:1px dashed #e2e8f0}
+    @media (max-width:640px){.kv{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>ООО «ТопЭкспертПроект» (ООО «ТЭП»)</h1>
+      <p>Негосударственная экспертиза • Проектирование • СТУ • Расчёт пожарных рисков — работаем по всей России</p>
+      <div class="kpi">
+        <span class="pill">С 2021 года на рынке</span>
+        <span class="pill">1500+ положительных заключений</span>
+        <span class="pill">32 эксперта в команде</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="top">
+    <a href="#about">О нас</a>
+    <a href="#services">Услуги</a>
+    <a href="#accreditation">Аккредитация</a>
+    <a href="#projects">Проекты</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+
+  <!-- О нас -->
+  <section id="about" data-animate>
+    <div class="wrap">
+      <h2>О нас</h2>
+      <div class="stats">
+        <div class="stat"><b>Вся Россия</b><br><span class="muted">География работ</span></div>
+        <div class="stat"><b>с 2021</b><br><span class="muted">На рынке экспертиз</span></div>
+        <div class="stat"><b>1500+</b><br><span class="muted">Положительных заключений</span></div>
+        <div class="stat"><b>32</b><br><span class="muted">Эксперта в штате</span></div>
+      </div>
+      <p>Наша компания предлагает партнерам предоставление услуг «из одних рук». Мы гарантируем сопровождение и поддержку клиентов на всех этапах работы.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Миссия</h3>
+          <p class="muted">Быть надежной опорой для наших заказчиков, помогая максимально быстро и эффективно решать вопросы, связанные с экспертизой проектной документации, делая процесс получения разрешения на строительство комфортным.</p>
+        </div>
+        <div class="card">
+          <h3>Цель</h3>
+          <p class="muted">Стать №1 по всей стране в области негосударственной экспертизы проектной документации, совершенствуя навыки и выводя индустрию строительства в России на новый уровень.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>Наши ценности</h3>
+        <ul>
+          <li>Люди и их безопасность</li>
+          <li>Профессионализм и разумный подход</li>
+          <li>Честность и открытость, диалог на всех уровнях</li>
+          <li>Соблюдение интересов клиентов</li>
+          <li>Нацеленность на результат</li>
+          <li>Оперативность и вежливость</li>
+          <li>Личная ответственность каждого</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги -->
+  <section id="services" data-animate>
+    <div class="wrap">
+      <h2>Наши услуги</h2>
+      <details class="accordion services" open>
+        <summary>Негосударственная экспертиза проектной документации</summary>
+        <div class="body">
+          <p>Обязательная проверка проектных решений на соответствие нормам и требованиям для всех видов проектной документации (строительство, реконструкция, ЛЭП, нефтегазопроводы, ж/д линии).</p>
+          <p class="price">Стоимость: от 70 000 ₽</p>
+          <button class="cta" onclick="location.href='mailto:Berestnev@t-e-p.ru?subject=Заявка%20на%20экспертизу'">Заказать</button>
+          <h4>Проверяются:</h4>
+          <ul><li>Результаты инженерных изысканий</li><li>Задание на проектирование</li><li>Санитарные и природоохранные требования</li><li>Пожарная безопасность</li></ul>
+          <h4>Примеры заказчиков:</h4>
+          <ul><li><b>ООО «РЕСУРС»</b> — теплоснабжение ЛК «УВЕЛКА»</li><li><b>ООО СЗ «СПЕЦСТРОЙКУБАНЬ»</b> — ЖК «Поколение» (Краснодар)</li><li><b>ООО «Армавирский картонный завод»</b> — Энергоцентр (Армавир)</li></ul>
+        </div>
+      </details>
+      <details class="accordion services">
+        <summary>Проектирование зданий и сооружений</summary>
+        <div class="body">
+          <p>Разработка полного пакета документов (архитектура, конструкции, инженерия) с экспертизой и согласованиями.</p>
+          <p class="price">Стоимость: от 100 000 ₽</p>
+          <ul><li>Прием и анализ задания</li><li>Сбор исходных данных</li><li>Инженерные изыскания</li><li>Проектная документация</li><li>Экспертиза и согласования</li><li>Рабочая документация</li></ul>
+        </div>
+      </details>
+      <details class="accordion services">
+        <summary>Другие услуги</summary>
+        <div class="body grid cols-2">
+          <div class="card"><h4>СТУ</h4><p>Разработка и согласование спец. тех. условий при отсутствии норм.</p><p class="price">от 900 000 ₽</p></div>
+          <div class="card"><h4>Расчёт пожарных рисков</h4><p>По 123-ФЗ, при отступлении от норм.</p></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Аккредитация -->
+  <section id="accreditation" data-animate>
+    <div class="wrap">
+      <h2>Аккредитация</h2>
+      <div class="grid cols-2">
+        <div class="card"><b>№ RA.RU.612012</b><br/>Экспертиза результатов инженерных изысканий (2021–2026)</div>
+        <div class="card"><b>№ RA.RU.612011</b><br/>Экспертиза проектной документации (2021–2026)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Проекты -->
+  <section id="projects" data-animate>
+    <div class="wrap">
+      <h2>Наши проекты</h2>
+      <div class="projects">
+        <figure class="project">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...OMSK..." alt="ЖК Омск">
+          <figcaption class="cap">Жилой комплекс, г. Омск</figcaption>
+        </figure>
+        <figure class="project">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...DAGOMYS..." alt="Гостиница Дагомыс">
+          <figcaption class="cap">Гостиничный комплекс, п. Дагомыс</figcaption>
+        </figure>
+        <figure class="project">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...KRASNODAR..." alt="ТЦ Краснодар">
+          <figcaption class="cap">Торговый центр, г. Краснодар</figcaption>
+        </figure>
+        <figure class="project">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...WHATSAPP..." alt="Фото объекта">
+          <figcaption class="cap">Пример объекта</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts" data-animate>
+    <div class="wrap">
+      <h2>Контакты</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Связаться</h3>
+          <p><b>Берестнев Иван</b></p>
+          <p><b>Тел./WhatsApp:</b> <a href="tel:+79180900844">+7 918 090 08 44</a>, <a href="tel:+79282406700">+7 928 240 67 00</a></p>
+          <p><b>Email:</b> <a href="mailto:Berestnev@t-e-p.ru">Berestnev@t-e-p.ru</a></p>
+          <p class="muted">Сайт-партнёр: <a href="https://t-e-p.ru" target="_blank">t-e-p.ru</a></p>
+        </div>
+        <div class="card">
+          <h3>Адрес и реквизиты</h3>
+          <p><b>Адрес:</b> г. Краснодар, ул. Уральская, дом 79/1, помещ. 8 (350059)</p>
+          <div class="kv">
+            <div>ИНН</div><div>2312300236</div>
+            <div>ОГРН</div><div>1212300020283</div>
+          </div>
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=39.073%2C45.053&z=12" width="100%" height="260" frameborder="0" style="border-radius:12px"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap">© 2025 ООО «ТЭП». Все права защищены.</div></footer>
+  <script>const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.15});document.querySelectorAll('[data-animate]').forEach(el=>io.observe(el));</script>
+</body>
+</html>
